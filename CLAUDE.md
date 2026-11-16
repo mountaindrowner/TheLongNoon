@@ -10,6 +10,7 @@ spec. Every session starts fresh, so read these first:
 - `docs/architecture/current-state.md`: what's built, where it departs from the spec (and why), what's next.
 - `docs/design/legacy-breakdown.md`: what the first version does, beat by beat, and where each part lives in the rebuild.
 - `docs/design/prologue.md`: the prologue's seven nights, what's built, what waits on the owner. Each night is data in `src/game/data/quests.json`; `docs/design/prologue-walk.md` is the checker's walk through all of it.
+- `docs/design/voices.md`: how the characters' mumble voices are made, and how to add or tune one.
 - `docs/design/cast.md`: **the cast's locked look** (PixelLab, styled on Juno). New characters are made with `tools/gen-cast.mjs` and only that way.
 - `docs/architecture/display-and-input.md`: 1080p desktop first; phones (landscape) are where the owner tests.
 - `docs/research/engineering-brief.md`: the agreed technical direction.
