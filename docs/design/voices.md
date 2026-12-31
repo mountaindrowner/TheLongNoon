@@ -83,7 +83,8 @@ English has roughly one vowel sound per syllable, so a sound starts **only where
   not a vowel.
 - The letters that follow it in the same vowel group (the "ai" in SAID, the "ou" in "house") are part of the same
   sound.
-- **"y" starts a syllable only inside a word.** At the start of a word ("you", "yes") it counts as a consonant.
+- **"y" at the start of a word is a consonant** ("you", "yes", "yucca"): the vowel after it starts the sound, so
+  "you" is *u*. Inside a word "y" is a vowel ("usually" ends on *i*, "they" is one *e*).
 - **A silent final "e" stays silent.** A lone "e" that ends a word longer than three letters, when the word has
   already had a syllable, makes no sound. "come" gets one sound, not two.
 
@@ -132,7 +133,7 @@ Each pitch below is the planner's real output (before the speaker's own range, s
 | Line | Syllables and pitch |
 |---|---|
 | "Machines don't come past the ramp. Usually." | *a* 1.05, *i* 1.03, *e* 1.02, *o* 1.00, *o* 0.99, *a* 0.97, *e* 0.96, *a* 0.94, then the new phrase: *u* 1.05, *u* 1.00, *i* 0.94 |
-| "Kit? Where did you go?" | *i* **1.17** (the rise on "Kit?"), *e* 1.05, *i* 1.00, *o* **1.18** (the rise on "go?") |
+| "Kit? Where did you go?" | *i* **1.17** (the rise on "Kit?"), *e* 1.05, *i* 1.01, *u* 0.98 ("you"), *o* **1.18** (the rise on "go?") |
 | "I SAID it was fine..." | *i* 1.05, *e* **1.24** and loud (the shout), then *i* 0.98, *a* 0.94, *i* 0.90, fading to under half |
 
 ## Step 4: making one sound
@@ -330,10 +331,10 @@ the same.
 ## Limits, and ideas for later
 
 - **Vowels only.** There are no consonants by design; it reads as mumbling, not words.
-- **Spelling, not sound.** The vowel comes from the letters, so English spelling's oddities come through.
-  - "y" at the start of a word is treated as a consonant. In "you", the "ou" that follows is then skipped too
-    (it comes after a vowel letter), so "you" is silent. Easy to fix if it's noticed.
-  - Spanish words come through well, since their spelling matches their sound.
+- **Spelling, not sound.** The vowel comes from the letters, so English spelling's oddities come through ("mayor"
+  is one sound, not two). Spanish words come through well, since their spelling matches their sound.
+  (Until 2026-12-31, "you" came out silent: the "ou" after a word's first "y" was taken for the rest of a vowel
+  group. Fixed.)
 - **One set of formants.** Every voice uses the same five vowels from one study; accents and languages aren't
   modelled.
 - **No per-line acting yet.** Emotion comes only from punctuation and capitals. A later idea is a mark in the

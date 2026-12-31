@@ -123,6 +123,12 @@ const FORMANTS: Record<Vowel, [number, number, number]> = {
 export interface Syllable { at: number; vowel: Vowel; pitch: number; gain: number; /** its place in the phrase */ k?: number }
 
 const VOWEL = /[aeiouyáéíóúü]/i;
+/** A vowel letter, except a "y" that starts a word ("you", "yes"): there it's a consonant. */
+const vowelAt = (body: string, i: number): boolean => {
+  const c = body[i];
+  if (!c || !VOWEL.test(c)) return false;
+  return !((c === 'y' || c === 'Y') && !/\p{L}/u.test(body[i - 1] ?? ' '));
+};
 const fold = (c: string): string => c.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 /** The vowel a group of letters sounds like, mostly from its first letter. */
 function vowelOf(group: string): Vowel {
@@ -148,12 +154,10 @@ export function planLine(text: string): Map<number, Syllable> {
     if (!m[0]) { re.lastIndex++; continue; }
     const start = m.index, body = m[0], mark = m[1] ?? '';
     const ask = mark.includes('?'), cry = mark.includes('!'), trail = mark.includes('…') || mark.includes('..');
-    // syllable starts: a vowel letter after a non-vowel; 'y' only inside a word; a silent final e skipped
+    // syllable starts: a vowel letter after a non-vowel; a word's first 'y' is a consonant; a silent final e skipped
     const at: Array<{ i: number; group: string; word: [number, number] }> = [];
     for (let i = 0; i < body.length; i++) {
-      const c = body[i]!, prev = body[i - 1] ?? ' ';
-      if (!VOWEL.test(c) || VOWEL.test(prev)) continue;
-      if ((c === 'y' || c === 'Y') && !/\p{L}/u.test(prev)) continue;
+      if (!vowelAt(body, i) || vowelAt(body, i - 1)) continue;
       let j = i;
       while (j < body.length && VOWEL.test(body[j]!)) j++;
       let w0 = i, w1 = j;
